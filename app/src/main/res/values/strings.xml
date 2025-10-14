@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Mi App de Login</string>
+    <string name="app_logo_description">Logo application</string>
+    <string name="saludo">Bienvenidos</string>
+</resources>
