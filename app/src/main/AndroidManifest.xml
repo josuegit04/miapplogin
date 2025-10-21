@@ -2,15 +2,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_app_logo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/ic_app_logo"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        android:theme="@style/Theme.MyApplication"
         tools:targetApi="31">
 
         <activity
@@ -24,20 +27,15 @@
         </activity>
 
         <activity
-            android:name=".LoginActivity"
+            android:name=".Login"
             android:exported="false" />
 
         <activity
-            android:name=".ForgotPasswordActivity"
+            android:name=".Clave"
             android:exported="false"
-            android:parentActivityName=".LoginActivity"/>
-
-        <!-- Register Activity -->
-        <activity
-            android:name=".RegisterActivity"
-            android:exported="false"
-            android:parentActivityName=".LoginActivity"/>
-
-    </application>
+            android:parentActivityName=".Login"/> <activity
+        android:name=".Registrarse"
+        android:exported="false"
+        android:parentActivityName=".Login"/> </application>
 
 </manifest>
