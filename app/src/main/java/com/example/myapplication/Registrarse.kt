@@ -3,14 +3,15 @@ package com.example.myapplication
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class Registrarse : AppCompatActivity() {
 
     private val auth = FirebaseAuth.getInstance()
+    private val db = FirebaseFirestore.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,12 +27,13 @@ class Registrarse : AppCompatActivity() {
         btnBack.setOnClickListener { finish() }
 
         btnRegister.setOnClickListener {
+            val nombre = etNombre.text.toString()
             val email = etEmail.text.toString()
             val pass = etPass.text.toString()
             val confPass = etConfPass.text.toString()
 
-            if (email.isEmpty() || pass.isEmpty()) {
-                showAlert("Error", "Faltan datos")
+            if (nombre.isEmpty() || email.isEmpty() || pass.isEmpty()) {
+                showAlert("Error", "Faltan datos (Nombre, Correo o Contraseña)")
                 return@setOnClickListener
             }
 
@@ -46,14 +48,31 @@ class Registrarse : AppCompatActivity() {
             }
 
             auth.createUserWithEmailAndPassword(email, pass)
-                .addOnSuccessListener {
-                    AlertDialog.Builder(this)
-                        .setTitle("¡Bienvenido!")
-                        .setMessage("Cuenta creada exitosamente.")
-                        .setPositiveButton("Ir al Login") { _, _ ->
-                            finish()
+                .addOnSuccessListener { authResult ->
+
+                    val uid = authResult.user?.uid ?: "sin_id"
+
+                    val usuarioNuevo = hashMapOf(
+                        "uid" to uid,
+                        "nombre" to nombre,
+                        "email" to email
+                    )
+
+                    db.collection("usuarios")
+                        .document(uid)
+                        .set(usuarioNuevo)
+                        .addOnSuccessListener {
+                            AlertDialog.Builder(this)
+                                .setTitle("¡Bienvenido!")
+                                .setMessage("Cuenta creada y guardada exitosamente.")
+                                .setPositiveButton("Ir al Login") { _, _ ->
+                                    finish()
+                                }
+                                .show()
                         }
-                        .show()
+                        .addOnFailureListener { e ->
+                            showAlert("Advertencia", "Usuario creado, pero hubo un error al guardar datos: ${e.message}")
+                        }
                 }
                 .addOnFailureListener { e ->
                     showAlert("Error al registrar", e.message ?: "Error desconocido")

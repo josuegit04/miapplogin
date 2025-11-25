@@ -57,7 +57,7 @@ class Login : AppCompatActivity() {
 
             auth.signInWithEmailAndPassword(email, pass)
                 .addOnSuccessListener {
-                    irAHome() // ¡Si funciona, entra a la app!
+                    irAHome()
                 }
                 .addOnFailureListener {
                     showAlert("Error", "Correo o contraseña incorrectos")

@@ -16,15 +16,17 @@ class VerNoticiaActivity : AppCompatActivity() {
         val tvDatos = findViewById<TextView>(R.id.tvDatosDetalle)
         val tvBajada = findViewById<TextView>(R.id.tvBajadaDetalle)
         val tvCuerpo = findViewById<TextView>(R.id.tvCuerpoDetalle)
-        val btnVolver = findViewById<Button>(R.id.btnVolverDetalle)
-        val ivImagen = findViewById<ImageView>(R.id.ivImagenDetalle) // La imagen donde saldrá la foto
+        val ivImagen = findViewById<ImageView>(R.id.ivImagenDetalle)
+
+
+        val btnVolver = findViewById<android.view.View>(R.id.btnVolverDetalle)
 
         val titulo = intent.getStringExtra("titulo") ?: "Sin Título"
         val bajada = intent.getStringExtra("bajada") ?: ""
-        val cuerpo = intent.getStringExtra("cuerpo") ?: "Sin contenido"
+        val cuerpo = intent.getStringExtra("cuerpo") ?: "Sin contenido disponible."
         val autor = intent.getStringExtra("autor") ?: "Anónimo"
         val fecha = intent.getStringExtra("fecha") ?: ""
-        val urlImagen = intent.getStringExtra("urlImagen") // Recibimos la URL
+        val urlImagen = intent.getStringExtra("urlImagen")
 
         tvTitulo.text = titulo
         tvBajada.text = bajada
@@ -32,11 +34,18 @@ class VerNoticiaActivity : AppCompatActivity() {
         tvDatos.text = "Por: $autor  |  Fecha: $fecha"
 
         if (!urlImagen.isNullOrEmpty()) {
-            Glide.with(this)
-                .load(urlImagen)
-                .placeholder(android.R.drawable.ic_menu_gallery) // Se ve mientras carga
-                .error(android.R.drawable.ic_delete) // Se ve la "X" si falla la carga
-                .into(ivImagen)
+            try {
+                Glide.with(this)
+                    .load(urlImagen)
+                    .placeholder(android.R.drawable.ic_menu_gallery)
+                    .error(android.R.drawable.ic_delete)
+                    .centerCrop()
+                    .into(ivImagen)
+            } catch (e: Exception) {
+                ivImagen.setImageResource(android.R.drawable.ic_delete)
+            }
+        } else {
+            ivImagen.setImageResource(android.R.drawable.ic_menu_gallery)
         }
 
         btnVolver.setOnClickListener {
