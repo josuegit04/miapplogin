@@ -1,5 +1,7 @@
 <resources>
-    <string name="app_name">Mi App de Login</string>
+    <string name="app_name">Mi App de Noticias</string>
     <string name="app_logo_description">Logo application</string>
     <string name="saludo">Bienvenidos</string>
+    <string name="default_web_client_id">483208057104-dnc8q72nukp9abutbdjm6m629e6q7bat.apps.googleusercontent.com</string>
+
 </resources>

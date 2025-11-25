@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "483208057104",
+    "project_id": "iotnewsapp-e3c27",
+    "storage_bucket": "iotnewsapp-e3c27.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:483208057104:android:ebf89246ebbbaf08c5d595",
+        "android_client_info": {
+          "package_name": "com.example.myapplication"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "483208057104-dnc8q72nukp9abutbdjm6m629e6q7bat.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCb3xXJz6SWaE8nRxVuD_K_Chb5EQVTnRI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "483208057104-dnc8q72nukp9abutbdjm6m629e6q7bat.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

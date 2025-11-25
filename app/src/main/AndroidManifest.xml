@@ -2,8 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permisos -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -31,11 +33,34 @@
             android:exported="false" />
 
         <activity
+            android:name=".HomeActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".Clave"
             android:exported="false"
-            android:parentActivityName=".Login"/> <activity
-        android:name=".Registrarse"
-        android:exported="false"
-        android:parentActivityName=".Login"/> </application>
+            android:parentActivityName=".Login"/>
+
+        <activity
+            android:name=".Registrarse"
+            android:exported="false"
+            android:parentActivityName=".Login"/>
+
+        <activity
+            android:name=".AgregarNoticia"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"/>
+
+        <activity
+            android:name=".VerNoticiaActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"/>
+
+        <activity
+            android:name=".PerfilActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity"/>
+
+    </application>
 
 </manifest>

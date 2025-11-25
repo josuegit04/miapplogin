@@ -11,8 +11,8 @@
     tools:context=".Login">
 
     <ImageView
-    android:layout_width="120dp"
-    android:layout_height="120dp"
+    android:layout_width="140dp"
+    android:layout_height="140dp"
     android:src="@drawable/ic_app_logo"
     android:layout_marginBottom="32dp"
     android:contentDescription="@string/app_logo_description"/>
@@ -45,14 +45,20 @@
         android:textColor="@color/black"
         android:backgroundTint="@color/blue2"/>
 
+    <com.google.android.gms.common.SignInButton
+        android:id="@+id/btnGoogleSign"
+        android:layout_width="337dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" />
+
     <TextView
         android:id="@+id/textViewForgotPassword"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
         android:text="¿Olvidaste tu clave?"
         android:textColor="@color/black"
-        android:textSize="16sp"
-        android:layout_marginBottom="8dp"/>
+        android:textSize="16sp" />
 
     <TextView
         android:id="@+id/textViewRegister"
